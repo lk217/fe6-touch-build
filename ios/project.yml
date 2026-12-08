@@ -1,0 +1,38 @@
+name: ios
+options:
+  bundleIdPrefix: com.fe6touch
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  FE6Touch:
+    type: application
+    platform: iOS
+    sources:
+      - path: FE6Touch
+        excludes:
+          - "www/**"
+    resources:
+      - path: FE6Touch/www
+    info:
+      path: FE6Touch/Info.plist
+      properties:
+        CFBundleDisplayName: 封印之剑
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchStoryboardName: ""
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresPersistentWiFi: true
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fe6touch.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        SWIFT_VERSION: "5.0"

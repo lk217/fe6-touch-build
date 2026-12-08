@@ -1,0 +1,17 @@
+{
+  "name": "火焰纹章 封印之剑 · 触屏版",
+  "short_name": "封印之剑",
+  "description": "GBA 火焰纹章6 封印之剑，专为 iPhone 触屏重做的操作方式",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

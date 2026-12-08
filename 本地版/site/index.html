@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="封印之剑">
+<meta name="theme-color" content="#0a0c10">
+<meta name="format-detection" content="telephone=no">
+<title>火焰纹章 · 封印之剑 触屏版</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- 游戏画面 -->
+  <div id="screen">
+    <div id="game"></div>
+    <div id="cover">
+      <div class="cover-inner">
+        <div class="cover-kicker">FIRE EMBLEM 6</div>
+        <h1 class="cover-title">封印之剑</h1>
+        <div class="cover-sub">触屏操作版</div>
+      </div>
+    </div>
+    <div id="ripple"></div>
+  </div>
+
+  <!-- 触控区 -->
+  <div id="deck">
+    <div class="deck-card">
+      <div class="deck-row">
+        <div class="gest"><span class="gest-ico">◎</span><span>点画面格子<br><b>光标跳过去</b></span></div>
+        <div class="gest"><span class="gest-ico">☰</span><span>点自己人<br><b>选中 / 看范围</b></span></div>
+        <div class="gest"><span class="gest-ico">⌁</span><span>选中后点空地<br><b>直接走过去</b></span></div>
+      </div>
+      <div class="deck-note" id="deckNote">点格子 = 光标；点自己人 = 选中；点范围里的空地 = 走过去；点菜单项 = 执行；点菜单外 = 关闭；长按画面 = 回合菜单</div>
+      <div class="pc-hints" id="pcHints">
+        <b>PC 操作</b>：方向键移动 · Z 确认 · X 取消 · Enter 菜单 · V 信息 · Q/E 换人 ·
+        <b>鼠标点格子 = 光标直接跳过去</b> · 右键 = 取消
+      </div>
+    </div>
+    <div id="touchdot"></div>
+  </div>
+
+</div>
+
+<!-- 顶栏 -->
+<div id="topbar">
+  <div id="brand">封印之剑 <span>触屏版</span></div>
+  <div class="top-actions">
+    <a class="tbtn" id="btnPhone" href="scan.html" target="_blank" aria-label="手机扫码">📱</a>
+    <button class="tbtn" id="btnTutorial" aria-label="操作说明">?</button>
+  </div>
+</div>
+
+<!-- 底部工具条 -->
+<div id="hud">
+  <div class="hud-group">
+    <button class="hbtn" id="btnSave"><i>💾</i><em>存档</em></button>
+    <button class="hbtn" id="btnLoad"><i>📂</i><em>读档</em></button>
+    <button class="hbtn" id="btnSet"><i>⚙</i><em>设置</em></button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- 面板 -->
+<div id="sheet" class="hidden">
+  <div class="sheet-mask"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<div id="boot" class="hidden"></div>
+
+<!-- 竖屏提示 -->
+<div id="rotate">
+  <div class="rot-ico">⟳</div>
+  <div class="rot-title">请横屏游玩</div>
+  <div class="rot-sub">本作为横屏设计<br>把手机横过来即可继续</div>
+</div>
+
+<script>
+  // EmulatorJS 配置（在 loader.js 之前设置）
+  window.EJS_player = '#game';
+  window.EJS_core = 'gba';
+  window.EJS_gameUrl = 'fe6.gba';
+  window.EJS_gameName = 'fe6-zh-touch';
+  window.EJS_gameID = 6;
+  window.EJS_pathtodata = 'data/';
+  window.EJS_language = 'zh-CN';
+  window.EJS_startOnLoaded = true;
+  window.EJS_browserMode = 'mobile';
+  window.EJS_volume = 0.5;
+  window.EJS_backgroundColor = '#07090d';
+  window.EJS_startButtonName = '开 始 游 戏';
+  window.EJS_alignStartButton = 'center';
+  window.EJS_askBeforeExit = false;
+</script>
+<script src="data/loader.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
